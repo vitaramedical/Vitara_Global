@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ویتارا مدیکال | فروشگاه آنلاین</title>
+<meta name="description" content="خرید آنلاین محصولات سلامت، زیبایی و تجهیزات کاربردی از ویتارا مدیکال">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#fafafa;color:#252525}
+header{background:#a90018;color:white;padding:18px 15px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{font-size:23px;font-weight:bold;color:#f5d58b}
+.logo small{display:block;font-size:11px;color:white;margin-top:5px}
+.cart{background:white;color:#a90018;padding:10px 14px;border-radius:10px;font-weight:bold}
+nav{display:flex;justify-content:center;gap:20px;padding:14px 5px;background:#fff;flex-wrap:wrap}
+nav a{color:#333;text-decoration:none;font-size:13px}
+.hero{margin:16px;background:linear-gradient(135deg,#a90018,#57000c);border-radius:18px;padding:35px 22px;color:white}
+.hero h1{font-size:27px;line-height:1.8}
+.hero p{line-height:2;color:#ffe9e9}
+.btn{display:inline-block;background:#e8c477;color:#3b2100;text-decoration:none;padding:12px 22px;border-radius:9px;font-weight:bold}
+.search{margin:18px 16px}
+.search input{width:100%;padding:14px;border:1px solid #ddd;border-radius:10px;font-size:15px}
+.section{padding:10px 16px}
+.section h2{font-size:19px}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.category{background:white;padding:17px 5px;text-align:center;border-radius:12px;border:1px solid #eee;font-size:13px}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.product{background:white;border-radius:13px;padding:12px;border:1px solid #eee}
+.product .photo{height:115px;background:#f8eeee;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:38px}
+.product h3{font-size:14px;line-height:1.8}
+.price{color:#a90018;font-weight:bold;font-size:14px}
+.product button{width:100%;border:0;background:#a90018;color:white;padding:10px;border-radius:8px;margin-top:10px}
+.note{background:#fff5e5;margin:20px 16px;padding:17px;border-radius:12px;line-height:2;font-size:13px}
+footer{background:#252525;color:white;text-align:center;padding:25px 15px;line-height:2;font-size:13px}
+footer strong{color:#e8c477}
+</style>
+</head>
+<body>
+
+<header>
+<div class="top">
+<div class="logo">VITARA MEDICAL<small>سلامت، زیبایی و زندگی بهتر</small></div>
+<div class="cart">🛒 سبد خرید <span id="count">0</span></div>
+</div>
+</header>
+
+<nav>
+<a href="#">صفحه اصلی</a>
+<a href="#categories">دسته‌بندی محصولات</a>
+<a href="#products">محصولات</a>
+<a href="#contact">تماس با ما</a>
+</nav>
+
+<section class="hero">
+<h1>به دنیای ویتارا مدیکال خوش آمدید</h1>
+<p>انتخابی هوشمندانه برای سلامت، زیبایی و زندگی راحت‌تر شما.</p>
+<a class="btn" href="#products">مشاهده محصولات</a>
+</section>
+
+<div class="search">
+<input id="search" type="text" placeholder="🔍 جستجوی محصولات..." oninput="filterProducts()">
+</div>
+
+<section class="section" id="categories">
+<h2>دسته‌بندی محصولات</h2>
+<div class="categories">
+<div class="category">💆 ماساژور</div>
+<div class="category">🪥 بهداشت دهان</div>
+<div class="category">✨ زیبایی و مراقبت</div>
+</div>
+</section>
+
+<section class="section" id="products">
+<h2>محصولات منتخب ویتارا</h2>
+<div class="products" id="productList">
+<div class="product">
+<div class="photo">💆</div>
+<h3>ماساژور برقی</h3>
+<div class="price">برای مشاهده قیمت تماس بگیرید</div>
+<button onclick="addCart()">افزودن به سبد خرید</button>
+</div>
+<div class="product">
+<div class="photo">🪥</div>
+<h3>مسواک برقی</h3>
+<div class="price">برای مشاهده قیمت تماس بگیرید</div>
+<button onclick="addCart()">افزودن به سبد خرید</button>
+</div>
+<div class="product">
+<div class="photo">✨</div>
+<h3>محصولات مراقبت شخصی</h3>
+<div class="price">برای مشاهده قیمت تماس بگیرید</div>
+<button onclick="addCart()">افزودن به سبد خرید</button>
+</div>
+<div class="product">
+<div class="photo">🔌</div>
+<h3>لوازم کاربردی زندگی</h3>
+<div class="price">برای مشاهده قیمت تماس بگیرید</div>
+<button onclick="addCart()">افزودن به سبد خرید</button>
+</div>
+</div>
+</section>
+
+<div class="note">
+<strong>چرا ویتارا مدیکال؟</strong><br>
+✔️ انتخاب محصولات کاربردی<br>
+✔️ پشتیبانی و پاسخگویی<br>
+✔️ تلاش برای ارسال سریع و مطمئن سفارش‌ها
+</div>
+
+<footer id="contact">
+<strong>VITARA MEDICAL</strong>
+<br>همراه شما برای زندگی بهتر
+<br>وب‌سایت رسمی فروشگاه
+<br>© تمامی حقوق محفوظ است.
+</footer>
+
+<script>
+let count=0;
+function addCart(){
+count++;
+document.getElementById('count').textContent=count;
+alert('محصول به سبد خرید آزمایشی اضافه شد.');
+}
+function filterProducts(){
+let q=document.getElementById('search').value;
+document.querySelectorAll('.product').forEach(p=>{
+p.style.display=p.innerText.includes(q)?'block':'none';
+});
+}
+</script>
+
+</body>
+</html>
